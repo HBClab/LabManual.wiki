@@ -22,9 +22,6 @@ jdkent/xnat_downloader -i /json/code/download_config.json
 <br/>
 
 The images are downloaded in the format of **DICOM** images, which stands for **D** igital **I** maging and **Co** mmunications in **M** edicine. This is a standard output filetype for MRIs. There are many dicom files per image, as they represent pieces of the full image, and another program will be used to reconstruct the dicom's into a [nifti](https://brainder.org/2012/09/23/the-nifti-file-format/) image file that we work with. <br/>
-<br/>
-Example of dicom's from the T1 image: <br/>
-![t1-dicom-view](uploads/37bcc7e5815e8afc63d1fadd7f6ab26c/t1-dicom-view.jpg)
 
 <br/>
 
