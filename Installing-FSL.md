@@ -1,5 +1,5 @@
 Register here: https://fsl.fmrib.ox.ac.uk/fsldownloads_registration/
--this will get you the `fslinstaller.py` for your Operating System (OS)
+* this will get you the `fslinstaller.py` for your Operating System (OS)
 
 Follow instructions here, for example for MacOSX
 * https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FslInstallation/MacOsX
