@@ -1,7 +1,7 @@
 
 
-**1. Sign into server from fastx linux environment: 
-* https://fastx.divms.uiowa.edu**
+**1. Sign into server from fastx linux environment: **
+* https://fastx.divms.uiowa.edu
 
 
 **2. Click on GUI: Places > Connect to Server...**
