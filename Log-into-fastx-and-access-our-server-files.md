@@ -1,6 +1,6 @@
 
 
-**1. Sign into server from fastx linux environment: **
+**1. Sign into server from fastx linux environment:**
 * https://fastx.divms.uiowa.edu
 
 
