@@ -2,7 +2,9 @@ Sign into server from fastx linux environment
 
 1. Log into fastx: https://fastx.divms.uiowa.edu
 
+
 2. Open terminal
+
 
 3. Click on GUI: Places > Connect to Server...
 * Server:  itf-rs-store15.hpc.uiowa.edu
@@ -12,6 +14,7 @@ Sign into server from fastx linux environment
 * Domain name: iowa.uiowa.edu
 * User name: your hawkid
 * Password: your hawkid password
+
 
 4. Now what?
 * you have access to software in applications in matched environment as everyone else
