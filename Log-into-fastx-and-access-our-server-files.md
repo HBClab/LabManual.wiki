@@ -1,6 +1,7 @@
 
 
-**1. Sign into server from fastx linux environment: https://fastx.divms.uiowa.edu**
+**1. Sign into server from fastx linux environment: 
+* https://fastx.divms.uiowa.edu**
 
 
 **2. Click on GUI: Places > Connect to Server...**
@@ -18,7 +19,7 @@
 * This should take you to the directory within the mapped server drive
 
 
-4. Now what?
+**4. Now what?**
 * you have access to software in applications in matched environment as everyone else
 * see how to access neuroimaging softwares FSL and AFNI [here](https://github.com/mwvoss/MRI-lab-classes/wiki/Setup-FSL-and-AFNI-in-remote-linux-environment)
 * * these [course tutorials](https://github.com/mwvoss/MRI-lab-classes/tree/master/PSY6280-2020-FA2020) are set up with fastx environment assumed
