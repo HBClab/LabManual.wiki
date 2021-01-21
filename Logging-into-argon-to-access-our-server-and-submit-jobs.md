@@ -1,6 +1,7 @@
 # Introduction to our HPC Argon
 
 "Argon" is our high performance computer (HPC) that allows us to run software using clusters of computers linked together. This allows us to have access to a much more powerful computer than we could afford to have for each individual in the lab. Nevertheless each of us has access to it!
+* Video introduction to hpc concept and terms [broadly](https://www.youtube.com/watch?v=NkOY3m1m9vs)
 
 Others use this resource as well, so think of argon as a community of scientists using a community of computers. Learning the expectations for use is part of being a good citizen in the local HPC community:)
 * How common is it for neuroimaging labs to utilize HPCs?  It's becoming more common. For an overview of different lab computing models for neuroimaging or computing intensive work generally, see [here](http://www.russpoldrack.org/2019/12/computing-models-for-neuroimaging-lab.html).
@@ -22,6 +23,47 @@ Others use this resource as well, so think of argon as a community of scientists
 You can now run software on data stored on our server, using the computing power of the hpc! But before you can do that, you need to learn a little more about how software is run on a computing cluster. Because it's a shared community, it works differently than running software interactively on your local computer. The basic components you need are (1) concept of a "job" submission, which is submitting what you want to do in a shell script to the cluster, and (2) having commands in that shell script specify parameters of how much computing power you need, who to contact when issues come up, and having the commands access software you need even though they're running inside the cluster ecosystem.
 
 # Jobs:
+* HPC documentation on specifying job scripts: https://wiki.uiowa.edu/display/hpcdocs/Basic+Job+Submission
+ * Use this documentation to annotate these example job scripts for running neuroimaging tools:
 
+```
+#!/bin/sh
+
+#$ -pe smp 16
+#$ -q UI
+#$ -m bea
+#$ -M michelle-voss@uiowa.edu
+#$ -o /Shared/vosslabhpc/Projects/CourseData/ds001553/derivatives/code/mriqc/out
+#$ -e /Shared/vosslabhpc/Projects/CourseData/ds001553/derivatives/code/mriqc/err
+OMP_NUM_THREADS=10
+singularity run -H ${HOME}/singularity_home -B /Shared/vosslabhpc:/mnt \
+/Shared/vosslabhpc/UniversalSoftware/SingularityContainers/poldracklab_mriqc_0.10.4-2018-03-23-26b58c18952f.img \
+/mnt/Projects/CourseData/ds001553/ /mnt/Projects/CourseData/ds001553/derivatives/mriqc \
+participant --participant_label 001 \
+-w /nfsscratch/Users/mwvoss/work/CourseDataMRIqc \
+--n_procs 10 --mem_gb 35 --write-graph \
+--fd_thres 0.2 --start-idx 4
+```
+
+```
+#!/bin/bash
+
+#$ -pe smp 16
+#$ -q UI
+#$ -m bea
+#$ -M michelle-voss@uiowa.edu
+#$ -o /Shared/vosslabhpc/Projects/CREST/code/fmriprep/out/
+#$ -e /Shared/vosslabhpc/Projects/CREST/code/fmriprep/err/
+OMP_NUM_THREADS=10
+singularity run -H ${HOME}/singularity_home -B /Shared/vosslabhpc:/mnt \
+/Shared/vosslabhpc/UniversalSoftware/SingularityContainers/fmriprep-1.2.1.simg \
+/mnt/Projects/CREST/ /mnt/Projects/CREST/derivatives \
+participant --participant_label EXTEND2002 \
+-w /nfsscratch/Users/mwvoss/work/CRESTfmriprep \
+--write-graph --mem_mb 35000 --omp-nthreads 10 --nthreads 16 --use-aroma \
+--output-space template \
+--template MNI152NLin2009cAsym \
+--fs-license-file /mnt/UniversalSoftware/freesurfer_license.txt
+```
 
 
