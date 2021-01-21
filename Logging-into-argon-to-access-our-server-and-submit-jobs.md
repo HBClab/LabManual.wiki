@@ -66,4 +66,10 @@ participant --participant_label EXTEND2002 \
 --fs-license-file /mnt/UniversalSoftware/freesurfer_license.txt
 ```
 
+# What is singularity in these job files?
+* Singularity is a software for access to pre-built software "containers" which contain a stable environment for access to software and its dependencies, while giving access to read/write files outside the container
+* Introductory videos on singularity containers, building them, and interacting with them
+  * NIH HPC Part 1: https://youtu.be/3Yg7XI39H4U
+  * Part 2: https://youtu.be/yi82PC--F2U
+  * Course materials if interested reviewed during videos: https://github.com/NIH-HPC/Singularity-Tutorial
 
