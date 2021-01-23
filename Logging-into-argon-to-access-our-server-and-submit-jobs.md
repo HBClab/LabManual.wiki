@@ -27,6 +27,21 @@ You can now run software on data stored on our server, using the computing power
  * Use this documentation to annotate these example job scripts for running neuroimaging tools:
 
 ```
+#!/bin/bash
+
+#$ -pe smp 16
+#$ -q UI
+#$ -m bea
+#$ -M michelle-voss@uiowa.edu
+#$ -o /Shared/vosslabhpc/Projects/Bike_ATrain/Imaging/BIDS/derivatives/breathold/code/job_logs/out/
+#$ -e /Shared/vosslabhpc/Projects/Bike_ATrain/Imaging/BIDS/derivatives/breathold/code/job_logs/err/
+OMP_NUM_THREADS=8
+
+singularity run --cleanenv /Shared/vosslabhpc/UniversalSoftware/SingularityContainers/fsl-v6.0.1.sif \
+feat /Shared/vosslabhpc/Projects/Bike_ATrain/Imaging/BIDS/derivatives/breathold/sub-TIV157/ses-pre/sub-TIV157.fsf
+```
+
+```
 #!/bin/sh
 
 #$ -pe smp 16
