@@ -81,6 +81,11 @@ participant --participant_label EXTEND2002 \
 --fs-license-file /mnt/UniversalSoftware/freesurfer_license.txt
 ```
 
+# Submitting jobs
+* submit a job with command `qsub jofilename.job`
+ * you will get an email if you specified that option
+ * check if running on argon with command `qstat -u hawkid`
+
 # What is singularity in these job files?
 * Singularity is a software for access to pre-built software "containers" which contain a stable environment for access to software and its dependencies, while giving access to read/write files outside the container
 * Introductory videos on singularity containers, building them, and interacting with them
