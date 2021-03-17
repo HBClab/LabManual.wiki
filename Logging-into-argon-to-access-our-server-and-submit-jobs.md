@@ -82,6 +82,24 @@ participant --participant_label 001 \
 --fs-license-file /mnt/UniversalSoftware/freesurfer_license.txt
 ```
 
+Example filter file:
+```
+{
+    "t1w": {
+        "datatype": "anat",
+        "acquisition": null,
+        "suffix": "T1w"
+    },
+    "bold": {
+        "datatype": "func",
+        "suffix": "bold"
+    }
+}
+
+```
+
+
+
 # Submitting jobs
 * submit a job with command `qsub jofilename.job`
  * you will get an email if you specified that option
