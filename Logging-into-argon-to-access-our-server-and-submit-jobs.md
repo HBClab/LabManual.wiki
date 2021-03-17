@@ -48,16 +48,17 @@ feat /Shared/vosslabhpc/Projects/Bike_ATrain/Imaging/BIDS/derivatives/breathold/
 #$ -q UI
 #$ -m bea
 #$ -M michelle-voss@uiowa.edu
-#$ -o /Shared/vosslabhpc/Projects/CourseData/ds001553/derivatives/code/mriqc/out
-#$ -e /Shared/vosslabhpc/Projects/CourseData/ds001553/derivatives/code/mriqc/err
+#$ -o /Shared/vosslabhpc/Projects/CourseData/ds003030/derivatives/code/mriqc/out
+#$ -e /Shared/vosslabhpc/Projects/CourseData/ds003030/derivatives/code/mriqc/err
 OMP_NUM_THREADS=10
 singularity run -H ${HOME}/singularity_home -B /Shared/vosslabhpc:/mnt \
-/Shared/vosslabhpc/UniversalSoftware/SingularityContainers/poldracklab_mriqc_0.10.4-2018-03-23-26b58c18952f.img \
-/mnt/Projects/CourseData/ds001553/ /mnt/Projects/CourseData/ds001553/derivatives/mriqc \
-participant --participant_label 001 \
+/Shared/vosslabhpc/UniversalSoftware/SingularityContainers/mriqc-v0.16.1.sif \
+/mnt/Projects/CourseData/ds003030/ /mnt/Projects/CourseData/ds003030/derivatives/mriqc_v0.16.1 \
+participant --participant_label 01 \
 -w /nfsscratch/Users/mwvoss/work/CourseDataMRIqc \
 --n_procs 10 --mem_gb 35 --write-graph \
 --fd_thres 0.2 --start-idx 4
+
 ```
 
 ```
@@ -67,17 +68,17 @@ participant --participant_label 001 \
 #$ -q UI
 #$ -m bea
 #$ -M michelle-voss@uiowa.edu
-#$ -o /Shared/vosslabhpc/Projects/CREST/code/fmriprep/out/
-#$ -e /Shared/vosslabhpc/Projects/CREST/code/fmriprep/err/
+#$ -o /Shared/vosslabhpc/Projects/AMBI/3-Experiment/2-Data/Imaging/BIDS/derivatives/code/fmriprep_v20.2.0/out
+#$ -e /Shared/vosslabhpc/Projects/AMBI/3-Experiment/2-Data/Imaging/BIDS/derivatives/code/fmriprep_v20.2.0/err
 OMP_NUM_THREADS=10
-singularity run -H ${HOME}/singularity_home -B /Shared/vosslabhpc:/mnt \
-/Shared/vosslabhpc/UniversalSoftware/SingularityContainers/fmriprep-1.2.1.simg \
-/mnt/Projects/CREST/ /mnt/Projects/CREST/derivatives \
-participant --participant_label EXTEND2002 \
--w /nfsscratch/Users/mwvoss/work/CRESTfmriprep \
---write-graph --mem_mb 35000 --omp-nthreads 10 --nthreads 16 --use-aroma \
---output-space template \
---template MNI152NLin2009cAsym \
+singularity run --cleanenv -H ${HOME}/singularity_home -B /Shared/vosslabhpc:/mnt \
+/Shared/vosslabhpc/UniversalSoftware/SingularityContainers/fmriprep-v20.2.0.sif \
+/mnt/Projects/AMBI/3-Experiment/2-Data/Imaging/BIDS/ /mnt/Projects/AMBI/3-Experiment/2-Data/Imaging/BIDS/derivatives/fmriprep_v20.2.0 \
+--skip-bids-validation \
+participant --participant_label 001 \
+--bids-filter-file /Shared/vosslabhpc/Projects/AMBI/3-Experiment/2-Data/Imaging/BIDS/derivatives/code/fmriprep_v20.2.0/job_scripts/TEMPLATE-filter.json \
+-w /nfsscratch/Users/mwvoss/work/fmriprep_AMBI_v20.2 \
+--write-graph --mem_mb 35000 --omp-nthreads 10 --nthreads 16 --output-spaces {T1w,MNI152NLin2009cAsym,fsaverage5} --cifti-output --use-aroma \
 --fs-license-file /mnt/UniversalSoftware/freesurfer_license.txt
 ```
 
